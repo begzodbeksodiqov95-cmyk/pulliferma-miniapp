@@ -1,1 +1,71 @@
-
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Pul Fermasi</title>
+<style>
+:root{--green:#397c35;--deep:#24572c;--gold:#f4c64e;--cream:#fff8e8}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#172b1b;color:#fff;overflow:hidden}
+.top{position:absolute;z-index:5;top:10px;left:10px;right:10px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.brand{font-weight:900;letter-spacing:.7px;text-shadow:0 2px 4px #17351b;font-size:17px}
+.wallets{display:flex;gap:6px}.wallet{background:#fff8e9;color:#3b442b;border:2px solid #d7bd77;border-radius:13px;padding:6px 9px;font-size:12px;font-weight:800;box-shadow:0 3px 0 #8b7441}
+.wallet b{display:block;font-size:14px}
+.viewport{position:absolute;inset:0;overflow:auto;scrollbar-width:none}.viewport::-webkit-scrollbar{display:none}
+.world{position:relative;width:100%;min-width:340px;height:1120px;overflow:hidden;background:linear-gradient(180deg,#a8c77b 0%,#8db66b 28%,#75a65c 100%)}
+.world:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 16%,#d0df91 0 5%,transparent 5.5%),radial-gradient(ellipse at 84% 20%,#c8d989 0 7%,transparent 7.5%),radial-gradient(ellipse at 8% 70%,#b5ce7c 0 6%,transparent 6.5%),radial-gradient(ellipse at 90% 78%,#b5ce7c 0 8%,transparent 8.5%);opacity:.65}
+.path{position:absolute;left:-8%;top:430px;width:120%;height:150px;background:#c6ad79;transform:rotate(-8deg);border:10px solid #b39a68;box-shadow:inset 0 0 0 4px #d9c493}
+.tree{position:absolute;width:68px;height:88px}.tree:before{content:"";position:absolute;left:29px;top:45px;width:12px;height:42px;background:#76502d;border-radius:5px}.tree:after{content:"";position:absolute;left:2px;top:0;width:65px;height:63px;background:radial-gradient(circle at 35% 35%,#8eb85d 0 25%,#548d43 26% 62%,#3c7138 63%);border-radius:48% 52% 45% 55%;box-shadow:8px 7px 0 #4a803d,-5px 10px 0 #669b49}
+.rock{position:absolute;width:31px;height:19px;background:linear-gradient(145deg,#c0bba0,#777c69);border-radius:55% 40% 45% 35%;box-shadow:inset -5px -3px 0 #6f7663}
+.pen{position:absolute;left:5%;width:57%;height:174px;background:linear-gradient(135deg,#b6ce83,#8fb86b);border:7px solid #805a35;border-radius:12px;box-shadow:inset 0 0 0 3px #d6bd83,0 6px 12px #345c2d55}
+.pen:before,.pen:after{content:"";position:absolute;left:0;right:0;height:7px;background:#9b7043;box-shadow:0 5px 0 #d0a66a,0 10px 0 #805a35}
+.pen:before{top:26px}.pen:after{bottom:26px}
+.pen-label{position:absolute;top:8px;left:12px;background:#fff8e9;color:#4c3a24;padding:3px 9px;border-radius:8px;font-size:12px;font-weight:900;z-index:2}
+.animals{position:absolute;inset:42px 10px 12px;display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:5px}
+.animal{font-size:43px;filter:drop-shadow(0 4px 2px #405b2b66);animation:bob 2.4s ease-in-out infinite;position:relative}
+.animal:nth-child(2n){animation-delay:-1s}.animal:nth-child(3n){animation-delay:-.5s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.warehouse{position:absolute;right:4%;top:280px;width:29%;height:170px;background:linear-gradient(135deg,#e9d4a0,#bd9862);border:7px solid #805333;border-radius:8px;box-shadow:0 9px 0 #65462e}
+.roof{position:absolute;left:-9px;right:-9px;top:-37px;height:48px;background:linear-gradient(180deg,#a94d36,#743a2d);clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 4px 2px #4b3526)}
+.door{position:absolute;bottom:0;left:35%;width:32%;height:83px;background:#70472d;border:5px solid #d8b87b;border-bottom:0;border-radius:7px 7px 0 0}
+.wh-label{position:absolute;top:12px;left:0;right:0;text-align:center;color:#5b3d26;font-weight:1000;font-size:13px}
+.belt{position:absolute;right:4%;top:475px;width:92%;height:47px;background:repeating-linear-gradient(90deg,#424d47 0 18px,#7a8276 18px 22px);border:6px solid #555b50;border-radius:8px;box-shadow:0 7px 0 #36463a;overflow:hidden}
+.belt:after{content:"";position:absolute;inset:5px 0;border-top:2px solid #b9b8a1;border-bottom:2px solid #b9b8a1;opacity:.7}
+.product{position:absolute;top:5px;font-size:23px;z-index:2;animation:move 8s linear infinite}
+.product.p2{animation-delay:-2s}.product.p3{animation-delay:-4s}.product.p4{animation-delay:-6s}
+@keyframes move{from{left:-8%}to{left:105%}}
+.section-title{position:absolute;left:6%;top:205px;color:#fdf5d9;font-weight:1000;text-shadow:0 2px 4px #31512b;font-size:17px}
+.pen.p2{top:565px}.pen.p3{top:755px}.pen.p4{top:945px}
+.pen.p1{top:260px}
+.shop{position:absolute;right:4%;top:690px;width:31%;background:#fff5dc;color:#46351f;border:3px solid #b48b4f;border-radius:14px;padding:10px;box-shadow:0 5px 0 #765b37}
+.shop h3{margin:0 0 8px;font-size:14px}.buy{width:100%;border:0;border-radius:9px;padding:8px;margin:4px 0;background:#478b3d;color:white;font-weight:900;font-size:12px;box-shadow:0 3px 0 #285b2d}.buy:active{transform:translateY(2px);box-shadow:none}
+.notice{position:absolute;z-index:8;bottom:12px;left:50%;transform:translateX(-50%);background:#1d4228eF;color:#fff;padding:9px 14px;border-radius:12px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .2s}
+.notice.show{opacity:1}
+.hint{position:absolute;top:150px;left:50%;transform:translateX(-50%);background:#244b2ccc;padding:7px 12px;border-radius:20px;font-size:11px;white-space:nowrap}
+@media(min-width:600px){.world{max-width:600px;margin:auto}.top{max-width:580px;left:50%;right:auto;width:calc(100% - 20px);transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<div class="top"><div class="brand">🌿 PUL FERMASI</div><div class="wallets"><div class="wallet">🪙 Tanga<b id="coins">1 000</b></div><div class="wallet">💵 Balans<b id="cash">0 so‘m</b></div></div></div>
+<div class="viewport" id="viewport"><main class="world">
+<div class="tree" style="left:4%;top:70px"></div><div class="tree" style="right:5%;top:85px;transform:scale(.8)"></div><div class="tree" style="left:76%;top:600px;transform:scale(.75)"></div><div class="tree" style="left:2%;top:850px;transform:scale(.8)"></div>
+<div class="rock" style="left:72%;top:180px"></div><div class="rock" style="left:88%;top:545px"></div><div class="rock" style="left:3%;top:720px"></div>
+<div class="hint">Fermani ko‘rish uchun pastga suring ↓</div>
+<div class="section-title">🐾 HAYVONLAR MAYDONI</div>
+<div class="pen p1"><div class="pen-label">🐔 TOVUQLAR — tuxum</div><div class="animals" id="chickens"><span class="animal">🐓</span><span class="animal">🐔</span><span class="animal">🐔</span><span class="animal">🐥</span></div></div>
+<div class="warehouse"><div class="roof"></div><div class="wh-label">🏠 OMBORXONA</div><div class="door"></div></div>
+<div class="belt"><span class="product">🥚</span><span class="product p2">🥛</span><span class="product p3">🧀</span><span class="product p4">🧶</span></div>
+<div class="pen p2"><div class="pen-label">🐄 SIGIRLAR — sut</div><div class="animals" id="cows"><span class="animal">🐄</span><span class="animal">🐄</span></div></div>
+<div class="pen p3"><div class="pen-label">🐐 ECHKILAR — pishloq</div><div class="animals" id="goats"><span class="animal">🐐</span><span class="animal">🐐</span></div></div>
+<div class="pen p4"><div class="pen-label">🐑 QO‘YLAR — jun</div><div class="animals" id="sheep"><span class="animal">🐑</span><span class="animal">🐑</span></div></div>
+<div class="shop"><h3>🛒 HAYVON SOTIB OLISH</h3><button class="buy" onclick="buy('chicken',250,'🐔 Tovuq')">🐔 Tovuq — 250 tanga</button><button class="buy" onclick="buy('cow',1000,'🐄 Sigir')">🐄 Sigir — 1 000 tanga</button><button class="buy" onclick="buy('goat',700,'🐐 Echki')">🐐 Echki — 700 tanga</button><button class="buy" onclick="buy('sheep',600,'🐑 Qo‘y')">🐑 Qo‘y — 600 tanga</button></div>
+<div class="path"></div><div class="notice" id="notice"></div>
+</main></div>
+<script>
+let coins=1000,cash=0;
+const labels={chicken:'🐔',cow:'🐄',goat:'🐐',sheep:'🐑'};
+function fmt(n){return n.toLocaleString('uz-UZ')}
+function message(t){const n=document.getElementById('notice');n.textContent=t;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),2100)}
+function buy(type,price,name){if(coins<price){message('Tanga yetarli emas!');return}coins-=price;document.getElementById('coins').textContent=fmt(coins);const ids={chicken:'chickens',cow:'cows',goat:'goats',sheep:'sheep'};const span=document.createElement('span');span.className='animal';span.textContent=labels[type];document.getElementById(ids[type]).appendChild(span);message(name+' fermaga qo‘shildi!')}
+</script>
+</body></html>
