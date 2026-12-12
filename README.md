@@ -1,1 +1,0 @@
-# pulliferma_miniapp
