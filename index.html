@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qisqa Kino</title>
+<style>
+:root{--bg:#0e0f14;--card:#171923;--line:#262a38;--tx:#f3f1ea;--mut:#9a9fb0;--acc:#ff4d3d;--acc2:#ffb020}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.4}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:12px 16px;background:#0e0f14ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:20px;letter-spacing:.5px;white-space:nowrap}
+.logo b{color:var(--acc)}
+#q{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:9px 16px;font-size:15px;outline:none}
+#q:focus{border-color:var(--acc)}
+main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+.hero{position:relative;margin-top:16px;border-radius:20px;overflow:hidden;min-height:240px;display:flex;align-items:flex-end;cursor:pointer;
+ background:linear-gradient(160deg,#3a1630,#12131c 70%);border:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,#ff4d3d55,transparent 55%)}
+.hero div{position:relative;padding:20px}
+.hero small{color:var(--acc2);font-weight:700;letter-spacing:1px;font-size:12px}
+.hero h1{margin:6px 0 8px;font-size:30px;line-height:1.1}
+.hero p{margin:0 0 14px;color:var(--mut);font-size:14px;max-width:420px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:11px 22px;font:700 15px inherit;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--card);border:1px solid var(--line);color:var(--mut);padding:7px 16px;border-radius:999px;font:600 14px inherit;cursor:pointer}
+.chip.on{background:var(--tx);color:#111;border-color:var(--tx)}
+h2{font-size:18px;margin:18px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s}
+.card:active{transform:scale(.98)}
+.poster{position:relative;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:900;color:#fff9}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000a)}
+.dur{position:absolute;right:8px;bottom:8px;z-index:1;background:#000b;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:700}
+.card .t{padding:10px 12px 12px}
+.card h3{margin:0;font-size:15px}
+.card span{color:var(--mut);font-size:12px}
+.empty{color:var(--mut);padding:30px 0;text-align:center}
+.modal{position:fixed;inset:0;z-index:50;background:#000d;display:none;align-items:center;justify-content:center;padding:14px}
+.modal.on{display:flex}
+.box{width:100%;max-width:760px;background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.vid{position:relative;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;color:var(--mut);text-align:center;padding:16px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.info{padding:14px 16px 18px}
+.info h3{margin:0 0 4px;font-size:20px}.info p{margin:8px 0 0;color:var(--mut);font-size:14px}
+.x{float:right;background:var(--line);border:0;color:var(--tx);width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:22px 16px calc(22px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">QISQA <b>KINO</b></div>
+  <input id="q" type="search" placeholder="Film qidirish...">
+</header>
+<main>
+  <div class="hero" id="hero"></div>
+  <div class="chips" id="chips"></div>
+  <h2 id="ttl">Barcha filmlar</h2>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>Hech narsa topilmadi</div>
+</main>
+<footer>© Qisqa Kino. Barcha filmlar sayt egasi tomonidan suratga olingan.</footer>
+
+<div class="modal" id="modal"><div class="box">
+  <div class="vid" id="vid"></div>
+  <div class="info"><button class="x" id="close">✕</button><h3 id="mt"></h3><span id="mm" style="color:var(--mut);font-size:13px"></span><p id="md"></p></div>
+</div></div>
+
+<script>
+/* ===== FILMLARNI SHU YERDA O'ZGARTIRING =====
+   yt: YouTube videoning ID si (havoladagi v= dan keyingi qism, masalan dQw4w9WgXcQ).
+   Bo'sh qoldirsangiz "Tez kunda" chiqadi. */
+const FILMS = [
+  {t:"Birinchi film",   y:2026, g:"Drama",    m:12, yt:"", c:["#5b1f3a","#1a1020"], d:"Qisqa tavsif shu yerga yoziladi."},
+  {t:"Qorong'i ko'cha", y:2026, g:"Triller",  m:9,  yt:"", c:["#12324a","#0b1118"], d:"Bir kecha, bir ko'cha, ko'p sirlar."},
+  {t:"Oxirgi xat",      y:2025, g:"Drama",    m:15, yt:"", c:["#4a3512","#17120a"], d:"Xat kimga yozilgan edi?"},
+  {t:"Kulgi bozori",    y:2025, g:"Komediya", m:7,  yt:"", c:["#1f4a2c","#0b150f"], d:"Bozorda bo'lgan kulgili voqea."},
+  {t:"Qaytish",         y:2026, g:"Drama",    m:18, yt:"", c:["#3a1f5b","#120c1c"], d:"Uzoq yillardan keyin uyga qaytish."},
+  {t:"Soya",            y:2025, g:"Triller",  m:11, yt:"", c:["#4a1212","#150a0a"], d:"Orqangdan kimdir kelyapti."}
+];
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let genre = 'Hammasi', query = '';
+const genres = ['Hammasi', ...new Set(FILMS.map(f => f.g))];
+
+function open_(i){
+  const f = FILMS[i];
+  $('mt').textContent = f.t;
+  $('mm').textContent = `${f.y} · ${f.g} · ${f.m} daqiqa`;
+  $('md').textContent = f.d;
+  $('vid').innerHTML = f.yt
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.yt)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`
+    : 'Bu film tez kunda qo\'yiladi';
+  $('modal').classList.add('on');
+}
+function close_(){ $('modal').classList.remove('on'); $('vid').innerHTML = ''; }
+
+function draw(){
+  $('chips').innerHTML = genres.map(g => `<button class="chip${g===genre?' on':''}" data-g="${esc(g)}">${esc(g)}</button>`).join('');
+  const list = FILMS.map((f,i) => ({f,i})).filter(({f}) =>
+    (genre==='Hammasi' || f.g===genre) && f.t.toLowerCase().includes(query));
+  $('grid').innerHTML = list.map(({f,i}) => `
+    <div class="card" data-i="${i}">
+      <div class="poster" style="background:linear-gradient(160deg,${f.c[0]},${f.c[1]})">${esc(f.t[0])}<span class="dur">${f.m} daq</span></div>
+      <div class="t"><h3>${esc(f.t)}</h3><span>${f.y} · ${esc(f.g)}</span></div>
+    </div>`).join('');
+  $('empty').hidden = list.length > 0;
+  $('ttl').textContent = genre==='Hammasi' ? 'Barcha filmlar' : genre;
+}
+const top = FILMS[0];
+$('hero').innerHTML = `<div><small>YANGI FILM</small><h1>${esc(top.t)}</h1><p>${esc(top.d)}</p><button class="btn">▶ Ko'rish</button></div>`;
+$('hero').onclick = () => open_(0);
+$('chips').onclick = e => { const b = e.target.closest('.chip'); if (b){ genre = b.dataset.g; draw(); } };
+$('grid').onclick = e => { const c = e.target.closest('.card'); if (c) open_(+c.dataset.i); };
+$('q').oninput = e => { query = e.target.value.trim().toLowerCase(); draw(); };
+$('close').onclick = close_;
+$('modal').onclick = e => { if (e.target === $('modal')) close_(); };
+draw();
+</script>
+</body>
+</html>
